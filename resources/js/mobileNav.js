@@ -2,21 +2,21 @@
  * Off-canvas mobile navigation drawer: open/close, focus trap, Escape to
  * close, backdrop click to close, and a body scroll lock while open.
  */
-var CLOSE_TRANSITION_MS = 220;
-var FOCUSABLE_SELECTOR =
+const CLOSE_TRANSITION_MS = 220;
+const FOCUSABLE_SELECTOR =
 	'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
 	'textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 function init() {
-	var toggle = document.getElementById( 'mk-mobile-toggle' );
-	var nav = document.getElementById( 'mk-mobile-nav' );
+	const toggle = document.getElementById( 'mk-mobile-toggle' );
+	const nav = document.getElementById( 'mk-mobile-nav' );
 	if ( !toggle || !nav ) {
 		return;
 	}
 
-	var closeBtn = document.getElementById( 'mk-mobile-nav-close' );
-	var backdrop = nav.querySelector( '[data-mk-mobile-backdrop]' );
-	var lastFocused = null;
+	const closeBtn = document.getElementById( 'mk-mobile-nav-close' );
+	const backdrop = nav.querySelector( '[data-mk-mobile-backdrop]' );
+	let lastFocused = null;
 
 	function onKeydown( e ) {
 		if ( e.key === 'Escape' ) {
@@ -26,12 +26,12 @@ function init() {
 		if ( e.key !== 'Tab' ) {
 			return;
 		}
-		var focusable = nav.querySelectorAll( FOCUSABLE_SELECTOR );
+		const focusable = nav.querySelectorAll( FOCUSABLE_SELECTOR );
 		if ( !focusable.length ) {
 			return;
 		}
-		var first = focusable[ 0 ];
-		var last = focusable[ focusable.length - 1 ];
+		const first = focusable[ 0 ];
+		const last = focusable[ focusable.length - 1 ];
 		if ( e.shiftKey && document.activeElement === first ) {
 			e.preventDefault();
 			last.focus();
@@ -53,7 +53,7 @@ function init() {
 		document.documentElement.classList.add( 'mk-scroll-locked' );
 		document.addEventListener( 'keydown', onKeydown );
 
-		var focusable = nav.querySelectorAll( FOCUSABLE_SELECTOR );
+		const focusable = nav.querySelectorAll( FOCUSABLE_SELECTOR );
 		if ( focusable.length ) {
 			focusable[ 0 ].focus();
 		}
@@ -65,7 +65,7 @@ function init() {
 		document.documentElement.classList.remove( 'mk-scroll-locked' );
 		document.removeEventListener( 'keydown', onKeydown );
 
-		window.setTimeout( function () {
+		window.setTimeout( () => {
 			nav.hidden = true;
 		}, CLOSE_TRANSITION_MS );
 
@@ -74,7 +74,7 @@ function init() {
 		}
 	}
 
-	toggle.addEventListener( 'click', function () {
+	toggle.addEventListener( 'click', () => {
 		if ( nav.classList.contains( 'mk-is-open' ) ) {
 			close();
 		} else {

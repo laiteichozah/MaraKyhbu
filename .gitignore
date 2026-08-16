@@ -19,6 +19,7 @@ desktop.ini
 # Logs and caches
 *.log
 .cache/
+.eslintcache
 .phpunit.result.cache
 
 # Build artifacts (none expected — skin ships source LESS/JS directly — but ignore just in case)

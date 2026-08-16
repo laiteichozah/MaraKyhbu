@@ -14,7 +14,7 @@
 
 :root {
 	// ---- Neutral scale (warm gray) ----
-	--mk-n-0: #ffffff;
+	--mk-n-0: #fff;
 	--mk-n-50: #f7f7f5;
 	--mk-n-100: #efefea;
 	--mk-n-200: #e2e1da;
@@ -43,33 +43,33 @@
 	--mk-danger-bg: #fbeae9;
 
 	// ---- Semantic tokens (light theme, default) ----
-	--mk-bg: var(--mk-n-0);
-	--mk-bg-secondary: var(--mk-n-50);
-	--mk-surface: var(--mk-n-0);
-	--mk-surface-alt: var(--mk-n-50);
-	--mk-surface-raised: var(--mk-n-0);
-	--mk-text: var(--mk-n-900);
-	--mk-text-muted: var(--mk-n-600);
-	--mk-text-on-primary: #ffffff;
-	--mk-border: var(--mk-n-200);
-	--mk-border-strong: var(--mk-n-300);
-	--mk-primary: var(--mk-primary-600);
-	--mk-primary-hover: var(--mk-primary-700);
-	--mk-primary-soft: var(--mk-primary-100);
-	--mk-accent: var(--mk-accent-500);
-	--mk-accent-soft: var(--mk-accent-100);
-	--mk-link: var(--mk-primary-600);
+	--mk-bg: var( --mk-n-0 );
+	--mk-bg-secondary: var( --mk-n-50 );
+	--mk-surface: var( --mk-n-0 );
+	--mk-surface-alt: var( --mk-n-50 );
+	--mk-surface-raised: var( --mk-n-0 );
+	--mk-text: var( --mk-n-900 );
+	--mk-text-muted: var( --mk-n-600 );
+	--mk-text-on-primary: #fff;
+	--mk-border: var( --mk-n-200 );
+	--mk-border-strong: var( --mk-n-300 );
+	--mk-primary: var( --mk-primary-600 );
+	--mk-primary-hover: var( --mk-primary-700 );
+	--mk-primary-soft: var( --mk-primary-100 );
+	--mk-accent: var( --mk-accent-500 );
+	--mk-accent-soft: var( --mk-accent-100 );
+	--mk-link: var( --mk-primary-600 );
 	--mk-link-visited: #6a4a8f;
 	--mk-focus-ring: #1c6ee0;
 	--mk-shadow-color: 27 26 22;
-	--mk-shadow-sm: 0 1px 2px rgb(var(--mk-shadow-color) / 0.08);
-	--mk-shadow-md: 0 4px 16px rgb(var(--mk-shadow-color) / 0.12);
-	--mk-shadow-lg: 0 12px 32px rgb(var(--mk-shadow-color) / 0.16);
-	--mk-scrollbar: var(--mk-n-300);
+	--mk-shadow-sm: 0 1px 2px rgba( var( --mk-shadow-color ) / 0.08 );
+	--mk-shadow-md: 0 4px 16px rgba( var( --mk-shadow-color ) / 0.12 );
+	--mk-shadow-lg: 0 12px 32px rgba( var( --mk-shadow-color ) / 0.16 );
+	--mk-scrollbar: var( --mk-n-300 );
 
 	// ---- Typography ----
-	--mk-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
-	--mk-font-mono: ui-monospace, "Cascadia Code", "Noto Sans Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	--mk-font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Noto Sans', 'Helvetica Neue', arial, sans-serif;
+	--mk-font-mono: ui-monospace, 'Cascadia Code', 'Noto Sans Mono', 'SFMono-Regular', consolas, 'Liberation Mono', monospace;
 	--mk-fs-sm: 0.875rem;
 	--mk-fs-base: 1rem;
 	--mk-fs-md: 1.0625rem;
@@ -107,37 +107,37 @@
 }
 
 // Explicit dark-mode choice (theme toggle / saved preference).
-.mk-root[data-mk-theme='dark'] {
+.mk-root[ data-mk-theme='dark' ] {
 	.mk-dark-tokens();
 }
 
 // No explicit choice: follow the OS/browser preference.
-@media (prefers-color-scheme: dark) {
-	.mk-root[data-mk-theme='auto'] {
+@media ( prefers-color-scheme: dark ) {
+	.mk-root[ data-mk-theme='auto' ] {
 		.mk-dark-tokens();
 	}
 }
 
 .mk-dark-tokens() {
-	--mk-bg: var(--mk-n-950);
-	--mk-bg-secondary: var(--mk-n-900);
-	--mk-surface: var(--mk-n-900);
-	--mk-surface-alt: var(--mk-n-800);
-	--mk-surface-raised: var(--mk-n-800);
-	--mk-text: var(--mk-n-50);
-	--mk-text-muted: var(--mk-n-300);
-	--mk-border: var(--mk-n-700);
-	--mk-border-strong: var(--mk-n-600);
+	--mk-bg: var( --mk-n-950 );
+	--mk-bg-secondary: var( --mk-n-900 );
+	--mk-surface: var( --mk-n-900 );
+	--mk-surface-alt: var( --mk-n-800 );
+	--mk-surface-raised: var( --mk-n-800 );
+	--mk-text: var( --mk-n-50 );
+	--mk-text-muted: var( --mk-n-300 );
+	--mk-border: var( --mk-n-700 );
+	--mk-border-strong: var( --mk-n-600 );
 	--mk-primary: #4ca97b;
 	--mk-primary-hover: #63bb90;
-	--mk-primary-soft: rgb(76 169 123 / 0.16);
+	--mk-primary-soft: rgba( 76 169 123 / 0.16 );
 	--mk-accent: #e2915b;
-	--mk-accent-soft: rgb(226 145 91 / 0.16);
+	--mk-accent-soft: rgba( 226 145 91 / 0.16 );
 	--mk-link: #6fc79b;
 	--mk-link-visited: #b092d6;
 	--mk-focus-ring: #6fb1ff;
 	--mk-shadow-color: 0 0 0;
 	--mk-danger: #ff6b62;
-	--mk-danger-bg: rgb(255 107 98 / 0.12);
-	--mk-scrollbar: var(--mk-n-700);
+	--mk-danger-bg: rgba( 255 107 98 / 0.12 );
+	--mk-scrollbar: var( --mk-n-700 );
 }

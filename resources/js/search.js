@@ -4,16 +4,16 @@
  * this file only adds a "/" focus shortcut and the mobile search toggle.
  */
 function initShortcut() {
-	document.addEventListener( 'keydown', function ( e ) {
+	document.addEventListener( 'keydown', ( e ) => {
 		if ( e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey ) {
 			return;
 		}
-		var active = document.activeElement;
-		var tag = active && active.tagName;
+		const active = document.activeElement;
+		const tag = active && active.tagName;
 		if ( tag === 'INPUT' || tag === 'TEXTAREA' || ( active && active.isContentEditable ) ) {
 			return;
 		}
-		var input = document.getElementById( 'searchInput' );
+		const input = document.getElementById( 'searchInput' );
 		if ( input ) {
 			e.preventDefault();
 			input.focus();
@@ -22,17 +22,17 @@ function initShortcut() {
 }
 
 function initMobileToggle() {
-	var toggle = document.getElementById( 'mk-mobile-search-toggle' );
-	var wrap = document.getElementById( 'mk-header-search' );
+	const toggle = document.getElementById( 'mk-mobile-search-toggle' );
+	const wrap = document.getElementById( 'mk-header-search' );
 	if ( !toggle || !wrap ) {
 		return;
 	}
 
-	toggle.addEventListener( 'click', function () {
-		var isOpen = wrap.classList.toggle( 'mk-is-open' );
+	toggle.addEventListener( 'click', () => {
+		const isOpen = wrap.classList.toggle( 'mk-is-open' );
 		toggle.setAttribute( 'aria-expanded', isOpen ? 'true' : 'false' );
 		if ( isOpen ) {
-			var input = document.getElementById( 'searchInput' );
+			const input = document.getElementById( 'searchInput' );
 			if ( input ) {
 				input.focus();
 			}

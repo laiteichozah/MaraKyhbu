@@ -3,12 +3,11 @@
 		"wikimedia/client-es6"
 	],
 	"env": {
-		"browser": true
+		"browser": true,
+		"commonjs": true
 	},
 	"globals": {
-		"mw": "readonly",
-		"module": "readonly",
-		"require": "readonly"
+		"mw": "readonly"
 	},
 	"rules": {
 		"one-var": "off"

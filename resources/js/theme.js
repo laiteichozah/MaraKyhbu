@@ -5,7 +5,7 @@
  * only needs to: (a) apply a logged-out visitor's locally stored choice
  * if it differs, and (b) handle clicks on the toggle button.
  */
-var STORAGE_KEY = 'mkTheme';
+const STORAGE_KEY = 'mkTheme';
 
 function getRoot() {
 	return document.querySelector( '.mk-root' );
@@ -29,7 +29,7 @@ function setStored( value ) {
 }
 
 function isCurrentlyDark( root ) {
-	var current = root.getAttribute( 'data-mk-theme' );
+	const current = root.getAttribute( 'data-mk-theme' );
 	if ( current === 'dark' ) {
 		return true;
 	}
@@ -40,23 +40,23 @@ function isCurrentlyDark( root ) {
 }
 
 function init() {
-	var root = getRoot();
+	const root = getRoot();
 	if ( !root ) {
 		return;
 	}
 
-	var stored = getStored();
+	const stored = getStored();
 	if ( stored && stored !== root.getAttribute( 'data-mk-theme' ) ) {
 		root.setAttribute( 'data-mk-theme', stored );
 	}
 
-	var toggle = document.getElementById( 'mk-theme-toggle' );
+	const toggle = document.getElementById( 'mk-theme-toggle' );
 	if ( !toggle ) {
 		return;
 	}
 
-	toggle.addEventListener( 'click', function () {
-		var next = isCurrentlyDark( root ) ? 'light' : 'dark';
+	toggle.addEventListener( 'click', () => {
+		const next = isCurrentlyDark( root ) ? 'light' : 'dark';
 		root.setAttribute( 'data-mk-theme', next );
 		setStored( next );
 	} );

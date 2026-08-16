@@ -5,7 +5,7 @@
  * (button[aria-haspopup] + .mk-dropdown-panel).
  */
 function init() {
-	var dropdowns = Array.prototype.slice.call(
+	const dropdowns = Array.prototype.slice.call(
 		document.querySelectorAll( '[data-mk-dropdown]' )
 	);
 	if ( !dropdowns.length ) {
@@ -13,24 +13,24 @@ function init() {
 	}
 
 	function closeAll() {
-		dropdowns.forEach( function ( dd ) {
+		dropdowns.forEach( ( dd ) => {
 			dd.classList.remove( 'mk-is-open' );
-			var btn = dd.querySelector( '[aria-haspopup]' );
+			const btn = dd.querySelector( '[aria-haspopup]' );
 			if ( btn ) {
 				btn.setAttribute( 'aria-expanded', 'false' );
 			}
 		} );
 	}
 
-	dropdowns.forEach( function ( dd ) {
-		var btn = dd.querySelector( '[aria-haspopup]' );
+	dropdowns.forEach( ( dd ) => {
+		const btn = dd.querySelector( '[aria-haspopup]' );
 		if ( !btn ) {
 			return;
 		}
 
-		btn.addEventListener( 'click', function ( e ) {
+		btn.addEventListener( 'click', ( e ) => {
 			e.stopPropagation();
-			var wasOpen = dd.classList.contains( 'mk-is-open' );
+			const wasOpen = dd.classList.contains( 'mk-is-open' );
 			closeAll();
 			if ( !wasOpen ) {
 				dd.classList.add( 'mk-is-open' );
@@ -41,7 +41,7 @@ function init() {
 
 	document.addEventListener( 'click', closeAll );
 
-	document.addEventListener( 'keydown', function ( e ) {
+	document.addEventListener( 'keydown', ( e ) => {
 		if ( e.key === 'Escape' ) {
 			closeAll();
 		}
