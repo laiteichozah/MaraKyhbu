@@ -1,0 +1,16 @@
+{
+	"extends": [
+		"wikimedia/client-es6"
+	],
+	"env": {
+		"browser": true
+	},
+	"globals": {
+		"mw": "readonly",
+		"module": "readonly",
+		"require": "readonly"
+	},
+	"rules": {
+		"one-var": "off"
+	}
+}

@@ -1,0 +1,45 @@
+<footer class="mk-footer">
+	<div class="mk-footer-inner">
+		{{#data-last-modified}}
+		{{#text}}
+		<p class="mk-footer-modified">{{{text}}}</p>
+		{{/text}}
+		{{/data-last-modified}}
+
+		{{#data-footer}}
+		<nav class="mk-footer-links" aria-label="{{msg-mara-footer-navigation}}">
+			{{#data-info}}
+			{{^is-empty}}
+			<div class="mk-footer-column">
+				{{> partials/Menu}}
+			</div>
+			{{/is-empty}}
+			{{/data-info}}
+
+			{{#data-places}}
+			{{^is-empty}}
+			<div class="mk-footer-column">
+				{{> partials/Menu}}
+			</div>
+			{{/is-empty}}
+			{{/data-places}}
+		</nav>
+
+		{{#data-icons}}
+		<div class="mk-footer-icons-block">
+			{{#.}}
+			<a href="{{url}}" class="mk-footer-icon">
+				<img src="{{src}}" alt="{{alt}}" width="{{width}}" height="{{height}}" loading="lazy">
+			</a>
+			{{/.}}
+		</div>
+		{{/data-icons}}
+		{{/data-footer}}
+
+		{{#data-copyright}}
+		{{#html}}
+		<p class="mk-footer-copyright">{{{html}}}</p>
+		{{/html}}
+		{{/data-copyright}}
+	</div>
+</footer>

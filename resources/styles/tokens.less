@@ -1,0 +1,143 @@
+/*!
+ * Mara design tokens.
+ * Every other stylesheet in this skin reads colors/spacing/type through
+ * these custom properties — never a raw hex/px value — so retheming is a
+ * one-file change. Breakpoints are plain LESS variables (not custom
+ * properties) because they need to be usable inside @media conditions.
+ */
+
+// Breakpoints (compile-time only)
+@mk-bp-mobile: 640px;
+@mk-bp-tablet: 1000px;
+@mk-bp-desktop: 1200px;
+@mk-bp-wide: 1440px;
+
+:root {
+	// ---- Neutral scale (warm gray) ----
+	--mk-n-0: #ffffff;
+	--mk-n-50: #f7f7f5;
+	--mk-n-100: #efefea;
+	--mk-n-200: #e2e1da;
+	--mk-n-300: #c9c7bc;
+	--mk-n-400: #a6a398;
+	--mk-n-500: #7c7a6e;
+	--mk-n-600: #5b594f;
+	--mk-n-700: #43423a;
+	--mk-n-800: #2c2b26;
+	--mk-n-900: #1b1a16;
+	--mk-n-950: #121210;
+
+	// ---- Brand: forest green (primary) ----
+	--mk-primary-100: #e4f3ec;
+	--mk-primary-500: #2c8562;
+	--mk-primary-600: #1e6f4c;
+	--mk-primary-700: #175a3d;
+
+	// ---- Brand: terracotta (accent) ----
+	--mk-accent-100: #fbe9de;
+	--mk-accent-500: #c1622d;
+	--mk-accent-600: #a34f22;
+
+	// ---- Status ----
+	--mk-danger: #b3261e;
+	--mk-danger-bg: #fbeae9;
+
+	// ---- Semantic tokens (light theme, default) ----
+	--mk-bg: var(--mk-n-0);
+	--mk-bg-secondary: var(--mk-n-50);
+	--mk-surface: var(--mk-n-0);
+	--mk-surface-alt: var(--mk-n-50);
+	--mk-surface-raised: var(--mk-n-0);
+	--mk-text: var(--mk-n-900);
+	--mk-text-muted: var(--mk-n-600);
+	--mk-text-on-primary: #ffffff;
+	--mk-border: var(--mk-n-200);
+	--mk-border-strong: var(--mk-n-300);
+	--mk-primary: var(--mk-primary-600);
+	--mk-primary-hover: var(--mk-primary-700);
+	--mk-primary-soft: var(--mk-primary-100);
+	--mk-accent: var(--mk-accent-500);
+	--mk-accent-soft: var(--mk-accent-100);
+	--mk-link: var(--mk-primary-600);
+	--mk-link-visited: #6a4a8f;
+	--mk-focus-ring: #1c6ee0;
+	--mk-shadow-color: 27 26 22;
+	--mk-shadow-sm: 0 1px 2px rgb(var(--mk-shadow-color) / 0.08);
+	--mk-shadow-md: 0 4px 16px rgb(var(--mk-shadow-color) / 0.12);
+	--mk-shadow-lg: 0 12px 32px rgb(var(--mk-shadow-color) / 0.16);
+	--mk-scrollbar: var(--mk-n-300);
+
+	// ---- Typography ----
+	--mk-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+	--mk-font-mono: ui-monospace, "Cascadia Code", "Noto Sans Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+	--mk-fs-sm: 0.875rem;
+	--mk-fs-base: 1rem;
+	--mk-fs-md: 1.0625rem;
+	--mk-fs-lg: 1.25rem;
+	--mk-fs-xl: 1.6rem;
+	--mk-fs-2xl: 2rem;
+	--mk-lh-body: 1.65;
+	--mk-lh-heading: 1.25;
+
+	// ---- Spacing scale ----
+	--mk-space-1: 4px;
+	--mk-space-2: 8px;
+	--mk-space-3: 12px;
+	--mk-space-4: 16px;
+	--mk-space-5: 24px;
+	--mk-space-6: 32px;
+	--mk-space-7: 48px;
+	--mk-space-8: 64px;
+
+	// ---- Shape ----
+	--mk-radius-sm: 4px;
+	--mk-radius-md: 8px;
+	--mk-radius-lg: 12px;
+	--mk-radius-full: 999px;
+
+	// ---- Layout ----
+	--mk-header-height: 56px;
+	--mk-sidebar-width: 240px;
+	--mk-content-max-width: 42rem;
+	--mk-page-max-width: 1600px;
+
+	// ---- Motion ----
+	--mk-transition-fast: 120ms ease;
+	--mk-transition-base: 200ms ease;
+}
+
+// Explicit dark-mode choice (theme toggle / saved preference).
+.mk-root[data-mk-theme='dark'] {
+	.mk-dark-tokens();
+}
+
+// No explicit choice: follow the OS/browser preference.
+@media (prefers-color-scheme: dark) {
+	.mk-root[data-mk-theme='auto'] {
+		.mk-dark-tokens();
+	}
+}
+
+.mk-dark-tokens() {
+	--mk-bg: var(--mk-n-950);
+	--mk-bg-secondary: var(--mk-n-900);
+	--mk-surface: var(--mk-n-900);
+	--mk-surface-alt: var(--mk-n-800);
+	--mk-surface-raised: var(--mk-n-800);
+	--mk-text: var(--mk-n-50);
+	--mk-text-muted: var(--mk-n-300);
+	--mk-border: var(--mk-n-700);
+	--mk-border-strong: var(--mk-n-600);
+	--mk-primary: #4ca97b;
+	--mk-primary-hover: #63bb90;
+	--mk-primary-soft: rgb(76 169 123 / 0.16);
+	--mk-accent: #e2915b;
+	--mk-accent-soft: rgb(226 145 91 / 0.16);
+	--mk-link: #6fc79b;
+	--mk-link-visited: #b092d6;
+	--mk-focus-ring: #6fb1ff;
+	--mk-shadow-color: 0 0 0;
+	--mk-danger: #ff6b62;
+	--mk-danger-bg: rgb(255 107 98 / 0.12);
+	--mk-scrollbar: var(--mk-n-700);
+}

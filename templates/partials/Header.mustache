@@ -1,0 +1,34 @@
+<header class="mk-header">
+	<div class="mk-header-inner">
+		<button type="button" class="mk-icon-button mk-mobile-toggle" id="mk-mobile-toggle" aria-controls="mk-mobile-nav" aria-expanded="false">
+			{{> partials/icons/icon-menu}}
+			<span class="mk-visually-hidden">{{msg-mara-mobile-menu-open}}</span>
+		</button>
+
+		{{> partials/Logo}}
+
+		{{#data-portlets-sidebar}}
+		{{#data-portlets-first}}
+		{{^is-empty}}
+		<nav class="mk-primary-nav" aria-label="{{msg-mara-main-navigation}}">
+			{{> partials/Menu}}
+		</nav>
+		{{/is-empty}}
+		{{/data-portlets-first}}
+		{{/data-portlets-sidebar}}
+
+		<button type="button" class="mk-icon-button mk-mobile-search-toggle" id="mk-mobile-search-toggle" aria-controls="mk-header-search" aria-expanded="false">
+			{{> partials/icons/icon-search}}
+			<span class="mk-visually-hidden">{{msg-mara-search-mobile-open}}</span>
+		</button>
+
+		<div class="mk-header-search" id="mk-header-search">
+			{{> partials/Search}}
+		</div>
+
+		<div class="mk-header-controls">
+			{{> partials/ThemeToggle}}
+			{{> partials/UserLinks}}
+		</div>
+	</div>
+</header>

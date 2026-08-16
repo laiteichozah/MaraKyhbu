@@ -1,0 +1,16 @@
+{{! Desktop sidebar: every MediaWiki:Sidebar section after the first one
+    (which the header's primary nav already shows), e.g. "Tools",
+    "Print/export", and any wiki-added custom sections. Collapses into
+    the mobile drawer at narrow widths (see layout.less / MobileNav). }}
+<aside class="mk-sidebar" aria-label="{{msg-mara-sidebar-heading}}">
+	{{#data-portlets-sidebar}}
+	{{#array-portlets-rest}}
+	{{^is-empty}}
+	<nav class="mk-sidebar-section">
+		{{#label}}<h2 class="mk-sidebar-heading">{{label}}</h2>{{/label}}
+		{{> partials/Menu}}
+	</nav>
+	{{/is-empty}}
+	{{/array-portlets-rest}}
+	{{/data-portlets-sidebar}}
+</aside>

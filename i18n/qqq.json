@@ -1,0 +1,24 @@
+{
+	"@metadata": {
+		"authors": [
+			"Mara Kyhbu"
+		]
+	},
+	"skinname-mara": "{{skin-name|Mara}}",
+	"mara-skin-desc": "{{desc|name=Mara|url=https://www.mediawiki.org/wiki/Skin:Mara}}\nDescription of the Mara skin shown on Special:Version and Special:Preferences.",
+	"mara-skip-to-content": "Text of the 'skip to content' link shown to keyboard/screen-reader users before the header, so they can bypass repeated navigation on every page.",
+	"mara-theme-toggle-label": "Accessible label (aria-label) for the header button that switches between light and dark theme.",
+	"mara-mobile-menu-open": "Accessible label for the hamburger button that opens the mobile navigation drawer. Only visible to assistive technology (the button itself only shows an icon).",
+	"mara-mobile-menu-close": "Accessible label for the button that closes the mobile navigation drawer.",
+	"mara-mobile-menu-heading": "Heading shown at the top of the mobile navigation drawer.",
+	"mara-sidebar-heading": "Accessible label (aria-label) for the sidebar navigation landmark region. Not visible on screen.",
+	"mara-main-navigation": "Accessible label (aria-label) used for the primary site navigation region, both in the header and inside the mobile drawer.",
+	"mara-page-actions-more": "Label for the button that opens the 'more actions' dropdown on an article (move, delete, protect, watch, and other less-common actions).",
+	"mara-categories-heading": "Heading shown above the list of categories at the bottom of a page.",
+	"mara-search-mobile-open": "Accessible label for the header button (shown only on narrow/mobile widths) that expands the search box.",
+	"mara-footer-navigation": "Accessible label (aria-label) for the footer links region.",
+	"mara-pref-theme": "Label for the site theme preference field on Special:Preferences (under the Appearance/skin section).\n{{Identical|Theme}}",
+	"mara-pref-theme-auto": "Option in the site theme preference dropdown: follow the visitor's OS/browser light-or-dark preference automatically.",
+	"mara-pref-theme-light": "Option in the site theme preference dropdown: always use the light theme.\n{{Identical|Light}}",
+	"mara-pref-theme-dark": "Option in the site theme preference dropdown: always use the dark theme.\n{{Identical|Dark}}"
+}

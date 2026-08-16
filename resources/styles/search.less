@@ -1,0 +1,90 @@
+/*!
+ * Search box. The <input>/<button> markup itself comes from MediaWiki
+ * core (SkinComponentSearch); IDs #searchInput / #searchButton /
+ * #mw-searchButton are the stable hooks core guarantees, so we style
+ * against those rather than inventing classes core doesn't add.
+ */
+@import 'tokens.less';
+
+#mk-searchform {
+	width: 100%;
+}
+
+.mk-search-field {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+}
+
+#searchInput {
+	width: 100%;
+	padding: var(--mk-space-2) var(--mk-space-7) var(--mk-space-2) var(--mk-space-4);
+	border: 1px solid var(--mk-border-strong);
+	border-radius: var(--mk-radius-full);
+	background: var(--mk-surface);
+	color: var(--mk-text);
+	font-size: var(--mk-fs-sm);
+	line-height: 1.4;
+	min-height: 40px;
+}
+
+#searchInput::placeholder {
+	color: var(--mk-text-muted);
+}
+
+#searchInput:focus-visible {
+	border-color: var(--mk-focus-ring);
+}
+
+#searchButton {
+	position: absolute;
+	right: 4px;
+	top: 4px;
+	bottom: 4px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--mk-radius-full);
+	background: transparent;
+	color: var(--mk-text-muted);
+	cursor: pointer;
+}
+
+#searchButton:hover {
+	background: var(--mk-surface-alt);
+	color: var(--mk-text);
+}
+
+// The classic full-text "Search" button is a no-JS fallback only — with
+// JS enabled the primary go-button + suggestions dropdown cover it.
+#mw-searchButton {
+	margin-top: var(--mk-space-2);
+	width: 100%;
+	padding: var(--mk-space-2) var(--mk-space-4);
+	border: 1px solid var(--mk-border-strong);
+	border-radius: var(--mk-radius-md);
+	background: var(--mk-surface);
+	color: var(--mk-text);
+	cursor: pointer;
+}
+
+// Suggestion dropdown injected by the core mediawiki.searchSuggest module.
+.suggestions {
+	background: var(--mk-surface);
+	border: 1px solid var(--mk-border);
+	border-radius: var(--mk-radius-md);
+	box-shadow: var(--mk-shadow-md);
+	overflow: hidden;
+}
+
+.suggestions-result {
+	color: var(--mk-text);
+}
+
+.suggestions-result:hover,
+.suggestions-result-current {
+	background: var(--mk-surface-alt);
+}

@@ -1,0 +1,24 @@
+{
+	"@metadata": {
+		"authors": [
+			"Mara Kyhbu"
+		]
+	},
+	"skinname-mara": "Mara",
+	"mara-skin-desc": "A modern, accessible skin for the Mara Kyhbu wiki, with light/dark themes and a mobile-first responsive layout.",
+	"mara-skip-to-content": "Skip to content",
+	"mara-theme-toggle-label": "Toggle light and dark theme",
+	"mara-mobile-menu-open": "Open menu",
+	"mara-mobile-menu-close": "Close menu",
+	"mara-mobile-menu-heading": "Menu",
+	"mara-sidebar-heading": "Sidebar",
+	"mara-main-navigation": "Main navigation",
+	"mara-page-actions-more": "More",
+	"mara-categories-heading": "Categories",
+	"mara-search-mobile-open": "Search",
+	"mara-footer-navigation": "Footer",
+	"mara-pref-theme": "Site theme",
+	"mara-pref-theme-auto": "Follow system setting",
+	"mara-pref-theme-light": "Light",
+	"mara-pref-theme-dark": "Dark"
+}

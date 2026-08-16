@@ -1,0 +1,16 @@
+{{! Generic portlet/menu renderer. Include this from inside a section that
+    has already pushed a SkinComponentMenu-shaped object as context, e.g.:
+      {{#data-portlets}}{{#data-user-menu}}{{> partials/Menu}}{{/data-user-menu}}{{/data-portlets}}
+    Every MediaWiki nav menu (views, actions, variants, user tools,
+    notifications, sidebar boxes, footer columns) has this exact shape,
+    so this one partial covers all of them — including ones added later
+    by extensions via SkinTemplateNavigation::Universal. }}
+{{^is-empty}}
+{{{html-before-portal}}}
+<ul class="mk-menu-list">
+	{{#array-items}}
+	{{{html-item}}}
+	{{/array-items}}
+</ul>
+{{{html-after-portal}}}
+{{/is-empty}}

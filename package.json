@@ -1,0 +1,19 @@
+{
+	"name": "mara-skin",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Mara — a modern skin for the Mara Kyhbu MediaWiki wiki.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"test": "npm -s run lint:js && npm -s run lint:css && npm -s run lint:i18n",
+		"lint:js": "eslint --cache resources/js",
+		"lint:css": "stylelint \"resources/styles/**/*.less\"",
+		"lint:i18n": "banana-checker i18n/",
+		"fix": "eslint --cache --fix resources/js && stylelint --fix \"resources/styles/**/*.less\""
+	},
+	"devDependencies": {
+		"eslint-config-wikimedia": "^0.28.0",
+		"stylelint-config-wikimedia": "^0.18.0",
+		"grunt-banana-checker": "^0.13.0"
+	}
+}

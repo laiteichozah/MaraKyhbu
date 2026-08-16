@@ -1,0 +1,59 @@
+/*!
+ * Opt-in main-page utility classes. Nothing here is applied
+ * automatically to content — editors add these classes to wikitext
+ * <div>s (e.g. `<div class="mk-hero">`) so the front page stays fully
+ * editable through normal MediaWiki editing. The only automatic
+ * behavior is widening the reading column when Skin::isMainPage() is
+ * true, since a front page benefits from more room than an article.
+ */
+@import 'tokens.less';
+
+.mk-shell--mainpage .mk-content-inner {
+	max-width: none;
+}
+
+.mk-hero {
+	background: linear-gradient(135deg, var(--mk-primary-soft), transparent 70%), var(--mk-surface-alt);
+	border: 1px solid var(--mk-border);
+	border-radius: var(--mk-radius-lg);
+	padding: var(--mk-space-7) var(--mk-space-6);
+	margin-bottom: var(--mk-space-7);
+}
+
+.mk-hero :first-child {
+	margin-top: 0;
+}
+
+.mk-hero :last-child {
+	margin-bottom: 0;
+}
+
+.mk-section {
+	margin: var(--mk-space-7) 0;
+}
+
+.mk-section-heading {
+	font-size: var(--mk-fs-xl);
+	margin: 0 0 var(--mk-space-4);
+}
+
+.mk-card-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: var(--mk-space-5);
+}
+
+.mk-card {
+	background: var(--mk-surface-alt);
+	border: 1px solid var(--mk-border);
+	border-radius: var(--mk-radius-md);
+	padding: var(--mk-space-5);
+}
+
+.mk-card :first-child {
+	margin-top: 0;
+}
+
+.mk-card :last-child {
+	margin-bottom: 0;
+}

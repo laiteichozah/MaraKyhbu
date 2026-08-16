@@ -1,0 +1,16 @@
+{{! Native MediaWiki search form. The <input>/<button> HTML fragments come
+    straight from SkinComponentSearch (core), so suggestion wiring, value
+    prefill on Special:Search and accessible names are already correct —
+    we only supply the surrounding layout. }}
+{{#data-search-box}}
+<form action="{{form-action}}" id="mk-searchform" class="mk-search-form" role="search">
+	<div class="mk-search-field">
+		{{{html-input}}}
+		<input type="hidden" name="title" value="{{page-title}}">
+		{{{html-button-search}}}
+	</div>
+	<noscript>
+		{{{html-button-search-fallback}}}
+	</noscript>
+</form>
+{{/data-search-box}}

@@ -1,0 +1,60 @@
+{{! Top-level layout for the Mara skin. Everything here consumes only
+    documented SkinMustache/SkinComponents template data (data-portlets,
+    data-search-box, data-logos, html-body-content, ...) plus the small
+    "mara-*" additions SkinMara::getTemplateData() layers on top. }}
+<div class="mk-root" data-mk-theme="{{mara-theme}}">
+	<a class="mk-skip-link" href="#mw-content-text">{{msg-mara-skip-to-content}}</a>
+
+	{{> partials/Header}}
+
+	<div class="mk-shell{{#mara-is-main-page}} mk-shell--mainpage{{/mara-is-main-page}}">
+		{{> partials/Sidebar}}
+
+		<main id="content" class="mk-content" role="main">
+			<div class="mk-content-inner"{{{html-user-language-attributes}}}>
+				{{#html-site-notice}}
+				<div class="mk-site-notice">{{{html-site-notice}}}</div>
+				{{/html-site-notice}}
+
+				{{#html-user-message}}
+				<div class="mk-user-message">{{{html-user-message}}}</div>
+				{{/html-user-message}}
+
+				<div class="mk-content-header">
+					{{{html-title-heading}}}
+					{{#html-subtitle}}
+					<div class="mk-subtitle">{{{html-subtitle}}}</div>
+					{{/html-subtitle}}
+
+					{{#array-indicators}}
+					<div class="mw-indicator">{{{html}}}</div>
+					{{/array-indicators}}
+
+					{{> partials/PageActions}}
+				</div>
+
+				<div id="mw-content-text" class="mk-article-body">
+					{{{html-body-content}}}
+				</div>
+
+				{{#html-after-content}}
+				<div class="mk-after-content">{{{html-after-content}}}</div>
+				{{/html-after-content}}
+
+				{{#html-undelete-link}}
+				<div class="mk-undelete-link">{{{html-undelete-link}}}</div>
+				{{/html-undelete-link}}
+
+				{{#html-categories}}
+				<nav class="mk-categories" aria-label="{{msg-mara-categories-heading}}">
+					<h2 class="mk-categories-heading">{{msg-mara-categories-heading}}</h2>
+					{{{html-categories}}}
+				</nav>
+				{{/html-categories}}
+			</div>
+		</main>
+	</div>
+
+	{{> partials/Footer}}
+	{{> partials/MobileNav}}
+</div>

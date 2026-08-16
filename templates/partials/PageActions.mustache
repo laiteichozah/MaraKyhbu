@@ -1,0 +1,51 @@
+{{! Article/Talk tabs, View/Edit/History, language variants, and the
+    remaining actions (move/delete/protect/watch/...) as a "More" menu. }}
+{{#data-portlets}}
+<div class="mk-page-actions">
+	{{#data-namespaces}}
+	{{^is-empty}}
+	<nav class="mk-page-tabs mk-page-tabs--namespaces" aria-label="{{label}}">
+		{{> partials/Menu}}
+	</nav>
+	{{/is-empty}}
+	{{/data-namespaces}}
+
+	{{#data-views}}
+	{{^is-empty}}
+	<nav class="mk-page-tabs mk-page-tabs--views" aria-label="{{label}}">
+		{{> partials/Menu}}
+	</nav>
+	{{/is-empty}}
+	{{/data-views}}
+
+	<div class="mk-page-actions-end">
+		{{#data-variants}}
+		{{^is-empty}}
+		<div class="mk-dropdown" data-mk-dropdown>
+			<button type="button" class="mk-icon-button" aria-haspopup="true" aria-expanded="false">
+				{{> partials/icons/icon-globe}}
+				<span class="mk-visually-hidden">{{label}}</span>
+			</button>
+			<div class="mk-dropdown-panel mk-dropdown-panel--end" role="menu">
+				{{> partials/Menu}}
+			</div>
+		</div>
+		{{/is-empty}}
+		{{/data-variants}}
+
+		{{#data-actions}}
+		{{^is-empty}}
+		<div class="mk-dropdown" data-mk-dropdown>
+			<button type="button" class="mk-more-toggle" aria-haspopup="true" aria-expanded="false">
+				<span>{{msg-mara-page-actions-more}}</span>
+				{{> partials/icons/icon-chevron-down}}
+			</button>
+			<div class="mk-dropdown-panel mk-dropdown-panel--end" role="menu">
+				{{> partials/Menu}}
+			</div>
+		</div>
+		{{/is-empty}}
+		{{/data-actions}}
+	</div>
+</div>
+{{/data-portlets}}

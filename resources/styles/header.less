@@ -1,0 +1,152 @@
+/*!
+ * Header bar: hamburger, logo, primary nav, search, theme toggle, user
+ * controls. Stays compact (--mk-header-height) at every width.
+ */
+@import 'tokens.less';
+
+.mk-header-inner {
+	display: flex;
+	align-items: center;
+	gap: var(--mk-space-3);
+	max-width: var(--mk-page-max-width);
+	height: var(--mk-header-height);
+	margin: 0 auto;
+	padding: 0 var(--mk-space-4);
+}
+
+.mk-mobile-toggle {
+	@media (min-width: @mk-bp-tablet) {
+		display: none;
+	}
+}
+
+.mk-logo {
+	display: flex;
+	align-items: center;
+	gap: var(--mk-space-2);
+	text-decoration: none;
+	color: var(--mk-text);
+	flex-shrink: 0;
+	border-radius: var(--mk-radius-sm);
+}
+
+.mk-logo:hover {
+	text-decoration: none;
+}
+
+.mk-logo-icon {
+	height: 28px;
+	width: auto;
+}
+
+.mk-logo-wordmark {
+	height: 28px;
+	width: auto;
+}
+
+.mk-logo-text {
+	font-weight: 700;
+	font-size: var(--mk-fs-md);
+	letter-spacing: -0.01em;
+	white-space: nowrap;
+}
+
+.mk-primary-nav {
+	display: none;
+
+	@media (min-width: @mk-bp-tablet) {
+		display: block;
+		overflow-x: auto;
+		max-width: 32vw;
+	}
+}
+
+.mk-primary-nav .mk-menu-list {
+	display: flex;
+	align-items: center;
+	gap: var(--mk-space-1);
+	white-space: nowrap;
+}
+
+.mk-primary-nav .mk-menu-list a {
+	display: inline-flex;
+	align-items: center;
+	padding: var(--mk-space-2) var(--mk-space-3);
+	border-radius: var(--mk-radius-md);
+	color: var(--mk-text);
+	text-decoration: none;
+	font-size: var(--mk-fs-sm);
+	font-weight: 500;
+}
+
+.mk-primary-nav .mk-menu-list a:hover {
+	background: var(--mk-surface-alt);
+}
+
+.mk-header-search {
+	display: none;
+	flex: 1 1 auto;
+	max-width: 32rem;
+	margin-inline: auto;
+
+	@media (min-width: @mk-bp-tablet) {
+		display: block;
+	}
+}
+
+.mk-header-search.mk-is-open {
+	display: block;
+	position: absolute;
+	inset: 0 0 auto 0;
+	top: var(--mk-header-height);
+	padding: var(--mk-space-3) var(--mk-space-4);
+	background: var(--mk-surface);
+	border-bottom: 1px solid var(--mk-border);
+	max-width: none;
+	margin: 0;
+	z-index: 99;
+}
+
+.mk-mobile-search-toggle {
+	@media (min-width: @mk-bp-tablet) {
+		display: none;
+	}
+}
+
+.mk-header-controls {
+	display: flex;
+	align-items: center;
+	gap: var(--mk-space-1);
+	margin-left: auto;
+	flex-shrink: 0;
+}
+
+.mk-theme-toggle .mk-icon-moon,
+.mk-theme-toggle .mk-icon-sun {
+	display: none;
+}
+
+// Default (no explicit theme yet applied): show the "switch to dark" sun.
+.mk-theme-toggle .mk-icon-moon {
+	display: block;
+}
+
+.mk-root[data-mk-theme='dark'] .mk-theme-toggle .mk-icon-moon,
+.mk-root[data-mk-theme='light'] .mk-theme-toggle .mk-icon-sun {
+	display: none;
+}
+
+.mk-root[data-mk-theme='dark'] .mk-theme-toggle .mk-icon-sun,
+.mk-root[data-mk-theme='light'] .mk-theme-toggle .mk-icon-moon {
+	display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+	.mk-root[data-mk-theme='auto'] .mk-theme-toggle .mk-icon-sun {
+		display: block;
+	}
+
+	.mk-root[data-mk-theme='auto'] .mk-theme-toggle .mk-icon-moon {
+		display: none;
+	}
+}

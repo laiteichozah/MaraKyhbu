@@ -1,0 +1,37 @@
+{{! Off-canvas drawer opened by the header hamburger button on narrow
+    viewports. Reuses the same sidebar portlet data as the desktop header
+    nav + sidebar, so nothing has to be declared twice. mobileNav.js
+    handles open/close, focus trapping and Escape-to-close. }}
+<div class="mk-mobile-nav" id="mk-mobile-nav" hidden>
+	<div class="mk-mobile-nav-backdrop" data-mk-mobile-backdrop></div>
+	<div class="mk-mobile-nav-panel" role="dialog" aria-modal="true" aria-label="{{msg-mara-mobile-menu-heading}}">
+		<div class="mk-mobile-nav-header">
+			<span class="mk-mobile-nav-heading">{{msg-mara-mobile-menu-heading}}</span>
+			<button type="button" class="mk-icon-button" id="mk-mobile-nav-close">
+				{{> partials/icons/icon-close}}
+				<span class="mk-visually-hidden">{{msg-mara-mobile-menu-close}}</span>
+			</button>
+		</div>
+		<nav class="mk-mobile-nav-body" aria-label="{{msg-mara-main-navigation}}">
+			{{#data-portlets-sidebar}}
+			{{#data-portlets-first}}
+			{{^is-empty}}
+			<div class="mk-sidebar-section">
+				{{#label}}<h2 class="mk-sidebar-heading">{{label}}</h2>{{/label}}
+				{{> partials/Menu}}
+			</div>
+			{{/is-empty}}
+			{{/data-portlets-first}}
+
+			{{#array-portlets-rest}}
+			{{^is-empty}}
+			<div class="mk-sidebar-section">
+				{{#label}}<h2 class="mk-sidebar-heading">{{label}}</h2>{{/label}}
+				{{> partials/Menu}}
+			</div>
+			{{/is-empty}}
+			{{/array-portlets-rest}}
+			{{/data-portlets-sidebar}}
+		</nav>
+	</div>
+</div>

@@ -1,0 +1,75 @@
+/*!
+ * Page shell: header / sidebar+content / footer, and the responsive
+ * breakpoints that collapse the sidebar into the mobile drawer.
+ */
+@import 'tokens.less';
+
+.mk-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: var(--mk-surface);
+	border-bottom: 1px solid var(--mk-border);
+}
+
+.mk-shell {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--mk-space-6);
+	width: 100%;
+	max-width: var(--mk-page-max-width);
+	margin: 0 auto;
+	padding: var(--mk-space-5) var(--mk-space-4);
+	flex: 1;
+}
+
+.mk-sidebar {
+	flex: 0 0 var(--mk-sidebar-width);
+	width: var(--mk-sidebar-width);
+	display: none;
+
+	@media (min-width: @mk-bp-tablet) {
+		display: block;
+		position: sticky;
+		top: calc(var(--mk-header-height) + var(--mk-space-5));
+		max-height: calc(100vh - var(--mk-header-height) - var(--mk-space-6));
+		overflow-y: auto;
+	}
+}
+
+.mk-content {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.mk-content-inner {
+	max-width: var(--mk-content-max-width);
+}
+
+// Wider column on desktop/wide screens once there's room to spare, but
+// article text itself still wraps at --mk-content-max-width via
+// content.less so paragraphs stay comfortable to read.
+@media (min-width: @mk-bp-desktop) {
+	.mk-shell {
+		padding-inline: var(--mk-space-6);
+	}
+}
+
+.mk-footer {
+	background: var(--mk-bg-secondary);
+	border-top: 1px solid var(--mk-border);
+	margin-top: var(--mk-space-7);
+}
+
+.mk-footer-inner {
+	max-width: var(--mk-page-max-width);
+	margin: 0 auto;
+	padding: var(--mk-space-6) var(--mk-space-4);
+}
+
+// Generic empty-portlet guard: SkinComponentMenu still emits a wrapper
+// even when is-empty is true in a couple of edge cases upstream; keep it
+// visually inert rather than showing an empty box.
+.mk-menu-list:empty {
+	display: none;
+}

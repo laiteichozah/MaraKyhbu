@@ -1,0 +1,34 @@
+{{! Notification bell + combined personal-tools dropdown. data-personal is
+    core's always-present portlet (login/create-account for anons,
+    preferences/watchlist/logout for logged-in users), so this single
+    partial handles both states without branching on is-anon. }}
+{{#data-portlets}}
+<div class="mk-user-links">
+	{{#data-notifications}}
+	{{^is-empty}}
+	<div class="mk-dropdown" data-mk-dropdown>
+		<button type="button" class="mk-icon-button" aria-haspopup="true" aria-expanded="false">
+			{{> partials/icons/icon-bell}}
+			<span class="mk-visually-hidden">{{label}}</span>
+		</button>
+		<div class="mk-dropdown-panel" role="menu">
+			{{> partials/Menu}}
+		</div>
+	</div>
+	{{/is-empty}}
+	{{/data-notifications}}
+
+	{{#data-personal}}
+	<div class="mk-dropdown" data-mk-dropdown>
+		<button type="button" class="mk-icon-button mk-user-toggle" aria-haspopup="true" aria-expanded="false">
+			{{> partials/icons/icon-user}}
+			<span class="mk-user-toggle-label">{{label}}</span>
+			{{> partials/icons/icon-chevron-down}}
+		</button>
+		<div class="mk-dropdown-panel mk-dropdown-panel--end" role="menu">
+			{{> partials/Menu}}
+		</div>
+	</div>
+	{{/data-personal}}
+</div>
+{{/data-portlets}}

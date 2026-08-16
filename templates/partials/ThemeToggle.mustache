@@ -1,0 +1,7 @@
+{{! Light/dark toggle. Both icons are always rendered so the button works
+    correctly even before JS decides which one to show (theme.js flips
+    data-mk-theme on .mk-root; menu.less shows/hides the matching icon). }}
+<button type="button" class="mk-icon-button mk-theme-toggle" id="mk-theme-toggle" aria-label="{{msg-mara-theme-toggle-label}}">
+	{{> partials/icons/icon-sun}}
+	{{> partials/icons/icon-moon}}
+</button>

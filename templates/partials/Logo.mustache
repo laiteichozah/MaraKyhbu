@@ -1,0 +1,13 @@
+{{! Wiki logo + sitename. Handles wikis that configured a rich $wgLogos
+    wordmark as well as wikis with only a bare $wgLogo icon (or none). }}
+<a href="{{link-mainpage}}" class="mk-logo">
+	{{#mara-has-wordmark}}
+	<img class="mk-logo-wordmark" src="{{mara-wordmark-src}}" width="{{mara-wordmark-width}}" height="{{mara-wordmark-height}}" alt="{{mara-sitename}}">
+	{{/mara-has-wordmark}}
+	{{^mara-has-wordmark}}
+	{{#mara-logo-src}}
+	<img class="mk-logo-icon" src="{{mara-logo-src}}" alt="">
+	{{/mara-logo-src}}
+	<span class="mk-logo-text">{{mara-sitename}}</span>
+	{{/mara-has-wordmark}}
+</a>

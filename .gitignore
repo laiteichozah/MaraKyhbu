@@ -1,0 +1,26 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Composer / npm lockfiles from local installs (keep committed lockfile out only if regenerated locally)
+composer.lock.local
+
+# OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs and caches
+*.log
+.cache/
+.phpunit.result.cache
+
+# Build artifacts (none expected — skin ships source LESS/JS directly — but ignore just in case)
+/dist/
+/build/

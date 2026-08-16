@@ -1,0 +1,139 @@
+{
+	"name": "Mara",
+	"namemsg": "skinname-mara",
+	"author": [
+		"Mara Kyhbu"
+	],
+	"descriptionmsg": "mara-skin-desc",
+	"version": "0.1.0",
+	"license-name": "GPL-2.0-or-later",
+	"type": "skin",
+	"requires": {
+		"MediaWiki": ">= 1.43.0"
+	},
+	"manifest_version": 2,
+	"AutoloadNamespaces": {
+		"MediaWiki\\Skins\\Mara\\": "includes/"
+	},
+	"MessagesDirs": {
+		"Mara": [
+			"i18n"
+		]
+	},
+	"ValidSkinNames": {
+		"mara": {
+			"class": "MediaWiki\\Skins\\Mara\\SkinMara",
+			"args": [
+				{
+					"name": "mara",
+					"templateDirectory": "templates",
+					"messages": [
+						"mara-skip-to-content",
+						"mara-theme-toggle-label",
+						"mara-mobile-menu-open",
+						"mara-mobile-menu-close",
+						"mara-mobile-menu-heading",
+						"mara-sidebar-heading",
+						"mara-main-navigation",
+						"mara-page-actions-more",
+						"mara-categories-heading",
+						"mara-search-mobile-open",
+						"mara-footer-navigation"
+					],
+					"styles": [
+						"skins.mara.styles"
+					],
+					"scripts": [
+						"skins.mara.scripts"
+					],
+					"responsive": true,
+					"menus": [
+						"user-interface-preferences",
+						"user-page",
+						"user-menu",
+						"notifications",
+						"views",
+						"actions",
+						"variants",
+						"associated-pages",
+						"footer-info",
+						"footer-places",
+						"footer-icons"
+					]
+				}
+			]
+		}
+	},
+	"ResourceModules": {
+		"skins.mara.styles": {
+			"class": "MediaWiki\\ResourceLoader\\SkinModule",
+			"features": {
+				"normalize": true,
+				"elements": true,
+				"content": true,
+				"interface": true,
+				"logo": true,
+				"content-media": true,
+				"content-links": true,
+				"content-thumbnails": true,
+				"toc": true
+			},
+			"styles": [
+				"resources/styles/tokens.less",
+				"resources/styles/base.less",
+				"resources/styles/layout.less",
+				"resources/styles/header.less",
+				"resources/styles/search.less",
+				"resources/styles/menu.less",
+				"resources/styles/sidebar.less",
+				"resources/styles/content.less",
+				"resources/styles/footer.less",
+				"resources/styles/mainpage.less"
+			],
+			"targets": [
+				"desktop",
+				"mobile"
+			]
+		},
+		"skins.mara.scripts": {
+			"localBasePath": "resources/js",
+			"remoteSkinPath": "Mara/resources/js",
+			"main": "init.js",
+			"packageFiles": [
+				"init.js",
+				"theme.js",
+				"mobileNav.js",
+				"dropdown.js",
+				"search.js"
+			],
+			"dependencies": [
+				"mediawiki.storage",
+				"mediawiki.cookie",
+				"mediawiki.searchSuggest"
+			],
+			"targets": [
+				"desktop",
+				"mobile"
+			]
+		}
+	},
+	"config": {
+		"MaraDefaultTheme": {
+			"value": "auto",
+			"description": "Default theme for the Mara skin when a signed-out visitor has no saved preference: 'light', 'dark', or 'auto' (follow OS/browser preference)."
+		}
+	},
+	"Hooks": {
+		"GetPreferences": "main"
+	},
+	"HookHandlers": {
+		"main": {
+			"class": "MediaWiki\\Skins\\Mara\\Hooks",
+			"services": [
+				"UserOptionsLookup"
+			]
+		}
+	},
+	"config_prefix": "wg",
+	"load_composer_autoloader": false
+}
