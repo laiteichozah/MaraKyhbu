@@ -1,4 +1,7 @@
 import unittest
+import io
+import socket
+import urllib.error
 from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
@@ -182,6 +185,111 @@ class SafeApiTests(unittest.TestCase):
                 with self.assertRaises(BotError):
                     w.move(page(), "Draft")
                 self.assertEqual(request.call_count, 1)
+
+
+class DiagnosticTests(unittest.TestCase):
+    params = {"action":"query", "meta":"siteinfo"}
+
+    @staticmethod
+    def http_error(status, headers=None):
+        return urllib.error.HTTPError("https://example.invalid/PRIVATE_QUERY", status,
+                                      "PRIVATE_ERROR", headers or {}, io.BytesIO(b"PRIVATE_BODY"))
+
+    @staticmethod
+    def response(body, headers=None):
+        r = Mock()
+        r.headers = headers or {}
+        r.read.return_value = body
+        ctx = unittest.mock.MagicMock()
+        ctx.__enter__.return_value = r
+        return ctx
+
+    @patch("bot.time.sleep")
+    def test_403_challenge_not_retried(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = self.http_error(403, {"cf-mitigated":"challenge"})
+        with self.assertRaises(BotError) as result:
+            w.request(self.params)
+        self.assertEqual(result.exception.diagnostic, "siteinfo:http-403-edge-challenge")
+        self.assertEqual(w.opener.open.call_count, 1)
+        sleep.assert_not_called()
+        self.assertNotIn("PRIVATE", str(result.exception))
+
+    @patch("bot.time.sleep")
+    def test_redirect_refused_without_retry(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = self.http_error(301, {"Location":"https://elsewhere.invalid"})
+        with self.assertRaises(BotError) as result:
+            w.request(self.params)
+        self.assertEqual(result.exception.diagnostic, "siteinfo:http-301")
+        sleep.assert_not_called()
+
+    @patch("bot.time.sleep")
+    def test_transient_retry_read_only(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = [self.http_error(429, {"Retry-After":"4"}), self.response(b'{"query":{}}')]
+        self.assertEqual(w.request(self.params), {"query":{}})
+        self.assertEqual(w.opener.open.call_count, 2)
+        sleep.assert_called_once_with(4)
+
+    @patch("bot.time.sleep")
+    def test_long_retry_after_not_shortened(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = self.http_error(429, {"Retry-After":"120"})
+        with self.assertRaises(BotError):
+            w.request(self.params)
+        self.assertEqual(w.opener.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("bot.time.sleep")
+    def test_post_never_retried_even_when_transient(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = self.http_error(503)
+        with self.assertRaises(BotError) as result:
+            w.request({"action":"edit","token":"PRIVATE_TOKEN"}, post=True)
+        self.assertEqual(result.exception.diagnostic, "edit:http-503")
+        self.assertEqual(w.opener.open.call_count, 1)
+        sleep.assert_not_called()
+
+    @patch("bot.time.sleep")
+    def test_non_json_and_unknown_api_error_are_sanitized(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = [self.response(b"<html>PRIVATE_BODY</html>"),
+                                     self.response(b'{"error":{"code":"PRIVATE_TOKEN","info":"PRIVATE_BODY"}}')]
+        for label in ("siteinfo:non-json", "siteinfo:api-other"):
+            with self.assertRaises(BotError) as result:
+                w.request(self.params)
+            self.assertEqual(result.exception.diagnostic, label)
+            self.assertNotIn("PRIVATE", str(result.exception))
+        sleep.assert_not_called()
+
+    @patch("bot.time.sleep")
+    def test_maxlag_retries_bounded(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = [self.response(b'{"error":{"code":"maxlag","info":"PRIVATE"}}') for _ in range(3)]
+        with self.assertRaises(BotError) as result:
+            w.request(self.params)
+        self.assertEqual(result.exception.diagnostic, "siteinfo:api-maxlag")
+        self.assertEqual(w.opener.open.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    @patch("bot.time.sleep")
+    def test_tls_failure_no_retry(self, sleep):
+        w = Wiki()
+        w.opener = Mock()
+        w.opener.open.side_effect = urllib.error.URLError(__import__("ssl").SSLError("PRIVATE"))
+        with self.assertRaises(BotError) as result:
+            w.request(self.params)
+        self.assertEqual(result.exception.diagnostic, "siteinfo:tls")
+        sleep.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()
