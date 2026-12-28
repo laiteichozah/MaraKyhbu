@@ -1,0 +1,24 @@
+name: Featured article development probe (read only)
+
+on:
+  push:
+    branches: [featured-article-dry-run]
+    paths:
+      - 'featured_article/**'
+      - '.github/workflows/featured-article-development.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Offline safety tests
+        working-directory: featured_article
+        run: python3 -m unittest -v
+      - name: One-shot public read-only candidate count
+        working-directory: featured_article
+        run: python3 selector.py
