@@ -8,10 +8,13 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
 import http.cookiejar
+import http.client
 import json
 import os
 from pathlib import Path
 import re
+import socket
+import ssl
 import sys
 import time
 import unicodedata
@@ -45,7 +48,50 @@ BURMESE = ("သည်", "သော", "ဖြစ်", "နှင့်", "ကိ�
 
 
 class BotError(Exception):
-    """Sanitized operational failure."""
+    """Sanitized operational failure; diagnostic fields never contain response text."""
+    def __init__(self, message, diagnostic="policy-stop", retry_after=None):
+        super().__init__(message)
+        self.diagnostic = diagnostic
+        self.retry_after = retry_after
+
+
+def request_stage(params):
+    """Use only fixed diagnostic labels; never report query arguments."""
+    if params.get("meta") == "siteinfo":
+        return "siteinfo"
+    if params.get("generator") == "allpages":
+        return "article-scan"
+    if params.get("meta") == "tokens":
+        return "token"
+    if params.get("meta") == "userinfo":
+        return "account-check"
+    if params.get("action") in {"login", "edit", "move"}:
+        return params["action"]
+    return "query"
+
+
+def retry_delay(headers, default):
+    """Respect a server retry instruction; never shorten a long requested wait."""
+    value = headers.get("Retry-After") if headers else None
+    if value is None:
+        return default
+    if value.isascii() and value.isdecimal() and len(value) <= 8:
+        return max(default, int(value))
+    # Unknown/date-form or impractically large instruction: stop this run safely.
+    return None
+
+
+def network_failure(reason, stage):
+    if isinstance(reason, ssl.SSLError):
+        return BotError("TLS verification/connection failed.", stage + ":tls")
+    if isinstance(reason, socket.gaierror):
+        delay = 2 if reason.errno == socket.EAI_AGAIN else None
+        return BotError("DNS lookup failed.", stage + ":dns", delay)
+    if isinstance(reason, (TimeoutError, socket.timeout)):
+        return BotError("Connection timed out.", stage + ":timeout", 2)
+    if isinstance(reason, (ConnectionError, http.client.IncompleteRead)):
+        return BotError("Network connection interrupted.", stage + ":connection", 2)
+    return BotError("Wiki network request failed.", stage + ":network")
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -211,13 +257,55 @@ class Wiki:
         encoded = urllib.parse.urlencode(values).encode()
         url = API if post else API + "?" + encoded.decode()
         req = urllib.request.Request(url, data=encoded if post else None, headers={"User-Agent": UA})
+        stage = request_stage(params)
+        attempts = 3 if not post and params.get("action") == "query" else 1
+        for attempt in range(attempts):
+            try:
+                return self._request_once(req, stage)
+            except BotError as exc:
+                if attempt + 1 >= attempts or exc.retry_after is None or exc.retry_after > 30:
+                    raise
+                delay = max(exc.retry_after, 2 ** (attempt + 1))
+                print(f"Read-only retry after {exc.diagnostic} ({attempt + 2}/{attempts}).", file=sys.stderr)
+                time.sleep(delay)
+
+    def _request_once(self, req, stage):
         try:
             with self.opener.open(req, timeout=40) as response:
-                data = json.loads(response.read(12_000_000))
-        except (urllib.error.URLError, TimeoutError, ValueError, OSError):
-            raise BotError("Wiki API connection failed; no retry or write attempted.")
-        if not isinstance(data, dict) or "error" in data:
-            raise BotError("Wiki API returned an error; stopped safely.")
+                headers = response.headers
+                if headers.get("cf-mitigated", "").casefold() == "challenge":
+                    raise BotError("Edge challenge; no bypass attempted.", stage + ":edge-challenge")
+                body = response.read(12_000_001)
+        except urllib.error.HTTPError as exc:
+            # Report status only; no headers, redirects, URL, response text, or exception payload.
+            status = exc.code if isinstance(exc.code, int) and 100 <= exc.code <= 599 else 0
+            challenge = exc.headers and exc.headers.get("cf-mitigated", "").casefold() == "challenge"
+            diagnostic = f"{stage}:http-{status}" + ("-edge-challenge" if challenge else "")
+            delay = retry_delay(exc.headers, 2) if status in {408, 429, 500, 502, 503, 504} and not challenge else None
+            exc.close()
+            raise BotError("Wiki HTTP error; stopped safely.", diagnostic, delay) from None
+        except urllib.error.URLError as exc:
+            raise network_failure(exc.reason, stage) from None
+        except (TimeoutError, ConnectionError, OSError, http.client.IncompleteRead) as exc:
+            raise network_failure(exc, stage) from None
+        if len(body) > 12_000_000:
+            raise BotError("Wiki response exceeds size limit.", stage + ":response-size")
+        try:
+            data = json.loads(body)
+        except (ValueError, UnicodeDecodeError):
+            raise BotError("Wiki returned a non-JSON response.", stage + ":non-json") from None
+        if not isinstance(data, dict):
+            raise BotError("Wiki response was not a JSON object.", stage + ":invalid-json")
+        if "error" in data:
+            error = data["error"]
+            code = error.get("code") if isinstance(error, dict) else None
+            # Only known public MediaWiki error identifiers are permitted in logs.
+            known = {"maxlag", "ratelimited", "readonly", "permissiondenied", "readapidenied",
+                     "invalidparammix", "rvmultpages", "badtoken", "assertuserfailed", "badvalue",
+                     "internal_api_error_DBConnectionError", "internal_api_error_DBQueryError"}
+            safe_code = code if isinstance(code, str) and code in known else "other"
+            delay = retry_delay(headers, 5) if safe_code in {"maxlag", "ratelimited", "internal_api_error_DBConnectionError"} else None
+            raise BotError("Wiki API returned an error.", f"{stage}:api-{safe_code}", delay)
         return data
 
     def site(self):
@@ -365,9 +453,12 @@ def main():
                 json.dump(report, f, ensure_ascii=False, indent=2)
         print(json.dumps({"mode": args.mode, "decisions": dict(Counter(r["decision"] for r in report)),
                           "actions": dict(Counter(r["action"] for r in report if "action" in r))}))
-    except (BotError, KeyError, ValueError, TypeError, OSError):
-        # Do not print exception payloads, which could contain article data or tokens.
-        print("Moderation run stopped safely; inspect configuration/API connectivity privately.", file=sys.stderr)
+    except BotError as exc:
+        # The diagnostic consists exclusively of fixed labels and allowlisted codes.
+        print(f"Moderation run stopped safely ({exc.diagnostic}).", file=sys.stderr)
+        return 1
+    except (KeyError, ValueError, TypeError, OSError):
+        print("Moderation run stopped safely (configuration-or-api-shape).", file=sys.stderr)
         return 1
     return 0
 
