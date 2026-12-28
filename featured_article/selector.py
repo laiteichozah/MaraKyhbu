@@ -57,10 +57,20 @@ class PublicWiki:
                 if len(raw) > 12_000_000:
                     raise ReadError("API response exceeds bound")
                 data = json.loads(raw)
+        except urllib.error.HTTPError as exc:
+            raise ReadError("Public wiki API HTTP " + str(exc.code)) from exc
         except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:
-            raise ReadError("Public wiki API unavailable") from exc
-        if not isinstance(data, dict) or data.get("error") or data.get("warnings"):
-            raise ReadError("API error or warning: stop instead of interpreting incomplete review/page data")
+            raise ReadError("Public wiki API connection or JSON failure") from exc
+        if not isinstance(data, dict):
+            raise ReadError("Invalid API JSON object")
+        if data.get("error"):
+            error = data["error"].get("code", "") if isinstance(data["error"], dict) else ""
+            tag = error if isinstance(error, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,60}", error) else "unknown"
+            raise ReadError("API error code: " + tag)
+        if data.get("warnings"):
+            groups = data["warnings"]
+            groupnames = sorted(k for k in groups if isinstance(k, str) and re.fullmatch(r"[a-zA-Z0-9_-]{1,60}", k)) if isinstance(groups, dict) else []
+            raise ReadError("API warning module(s): " + (",".join(groupnames) or "unknown"))
         if not isinstance(data.get("query"), dict):
             raise ReadError("Missing query response")
         if self.pause:
@@ -397,8 +407,11 @@ def main():
         summary = {k: v for k, v in result.items() if k != "selected"}
         print(json.dumps(summary, sort_keys=True))
         return 0
-    except (ReadError, KeyError, ValueError, TypeError, AttributeError, OSError):
-        print("Featured article read-only scan stopped safely; candidate count unavailable. No writes attempted.", file=sys.stderr)
+    except ReadError as exc:
+        print("Read-only scan stopped safely: "+str(exc)+". Candidate count unavailable; no writes attempted.", file=sys.stderr)
+        return 1
+    except (KeyError, ValueError, TypeError, AttributeError, OSError):
+        print("Read-only scan stopped: unexpected data structure. Candidate count unavailable; no writes attempted.", file=sys.stderr)
         return 1
 
 
