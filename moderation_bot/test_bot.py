@@ -147,6 +147,17 @@ class SafeApiTests(unittest.TestCase):
         w.login.assert_not_called()
         w.move.assert_not_called()
 
+    def test_multi_page_query_uses_latest_revision_mode(self):
+        w = Wiki()
+        row = {"pageid":1, "title":"Example", "ns":0, "revisions":[
+            {"revid":10, "timestamp":"2026-01-10T00:00:00Z",
+             "slots":{"main":{"content":ENGLISH,"contentmodel":"wikitext"}}}]}
+        other = row | {"pageid": 2, "title": "Example 2"}
+        with patch.object(w, "request", return_value={"query":{"pages":[row, other]}}) as request:
+            pages = w.pages(500)
+            self.assertEqual([p.id for p in pages], [1,2])
+            self.assertNotIn("rvlimit", request.call_args.args[0])
+
     def test_edit_request_uses_base_revision(self):
         w = Wiki()
         w.csrf = "test"
