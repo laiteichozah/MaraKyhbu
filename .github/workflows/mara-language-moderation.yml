@@ -1,0 +1,36 @@
+name: Mara language moderation (report only)
+
+on:
+  push:
+    branches: [mara-language-moderation-bot]
+    paths:
+      - 'moderation_bot/**'
+      - '.github/workflows/mara-language-moderation.yml'
+  pull_request:
+    paths:
+      - 'moderation_bot/**'
+      - '.github/workflows/mara-language-moderation.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mara-language-moderation
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Offline policy tests
+        working-directory: moderation_bot
+        run: python3 -m unittest -v
+      - name: Scheduled public read-only inspection (aggregate counts only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        working-directory: moderation_bot
+        run: python3 bot.py --mode report
