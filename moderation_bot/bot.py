@@ -252,7 +252,7 @@ class Wiki:
         params = {"action": "query", "generator": "allpages", "gapnamespace": 0,
                   "gapfilterredir": "nonredirects", "gaplimit": 50,
                   "prop": "info|revisions", "inprop": "protection",
-                  "rvprop": "ids|timestamp|content|contentmodel", "rvslots": "main", "rvlimit": 1}
+                  "rvprop": "ids|timestamp|content|contentmodel", "rvslots": "main"}
         pages = []
         while True:
             result = self.request(params)
