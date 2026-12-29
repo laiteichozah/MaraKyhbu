@@ -2,7 +2,7 @@ name: Mara language moderation (report only)
 
 on:
   push:
-    branches: [mara-language-moderation-bot, mara-moderation-diagnostics]
+    branches: [mara-language-moderation-bot]
     paths:
       - 'moderation_bot/**'
       - '.github/workflows/mara-language-moderation.yml'
@@ -23,10 +23,6 @@ concurrency:
 
 jobs:
   verify:
-    strategy:
-      fail-fast: false
-      matrix:
-        diagnostic_attempt: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,6 +31,6 @@ jobs:
         working-directory: moderation_bot
         run: python3 -m unittest -v
       - name: Scheduled public read-only inspection (aggregate counts only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/mara-moderation-diagnostics'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         working-directory: moderation_bot
         run: python3 bot.py --mode report
