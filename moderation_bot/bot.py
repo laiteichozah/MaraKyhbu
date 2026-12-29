@@ -281,6 +281,12 @@ class Wiki:
             status = exc.code if isinstance(exc.code, int) and 100 <= exc.code <= 599 else 0
             challenge = exc.headers and exc.headers.get("cf-mitigated", "").casefold() == "challenge"
             diagnostic = f"{stage}:http-{status}" + ("-edge-challenge" if challenge else "")
+            # Diagnostic branch only: log a strictly validated public Cloudflare request ID.
+            # Never print cookies, authorization, client IP, or arbitrary response content.
+            if status == 403 and challenge:
+                ray = exc.headers.get("cf-ray", "")
+                if re.fullmatch(r"[0-9a-fA-F]{16,32}(?:-[A-Z]{3})?", ray):
+                    print(f"Cloudflare diagnostic Ray ID: {ray}", file=sys.stderr)
             delay = retry_delay(exc.headers, 2) if status in {408, 429, 500, 502, 503, 504} and not challenge else None
             exc.close()
             raise BotError("Wiki HTTP error; stopped safely.", diagnostic, delay) from None
